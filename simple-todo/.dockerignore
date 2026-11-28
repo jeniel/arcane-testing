@@ -1,0 +1,6 @@
+.git
+data/
+__pycache__/
+*.md
+compose.yaml
+.env
