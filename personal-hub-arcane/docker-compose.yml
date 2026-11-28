@@ -17,7 +17,7 @@ services:
       NODE_ENV: ${NODE_ENV:-production}
       PORT: "3000"
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
-      APP_URL: https://${DOMAIN1:?Set DOMAIN in .env}
+      APP_URL: https://${DOMAIN:?Set DOMAIN in .env}
       SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
@@ -35,8 +35,12 @@ services:
       - personal_hub_files:/data
     expose:
       - "3000"
+    networks:
+      - default
+      - proxy
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=simple-todo_default"
       - "traefik.http.routers.personal-hub.rule=Host(`${DOMAIN:?Set DOMAIN in .env}`)"
       - "traefik.http.routers.personal-hub.entrypoints=websecure"
       - "traefik.http.routers.personal-hub.tls=true"
@@ -66,33 +70,13 @@ services:
       retries: 10
       start_period: 20s
 
-  traefik:
-    image: traefik:v3
-    container_name: personal-hub-traefik
-    command:
-      - "--providers.docker=true"
-      - "--providers.docker.exposedbydefault=false"
-      - "--providers.docker.network=personal-hub_default"
-      - "--entrypoints.web.address=:80"
-      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
-      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
-      - "--entrypoints.websecure.address=:443"
-      - "--certificatesresolvers.le.acme.httpchallenge=true"
-      - "--certificatesresolvers.le.acme.httpchallenge.entrypoint=web"
-      - "--certificatesresolvers.le.acme.email=${LETSENCRYPT_EMAIL:?Set LETSENCRYPT_EMAIL in .env}"
-      - "--certificatesresolvers.le.acme.storage=/letsencrypt/acme.json"
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - traefik_certs:/letsencrypt
-    restart: unless-stopped
+networks:
+  proxy:
+    external: true
+    name: simple-todo_default
 
 volumes:
   personal_hub_files:
     name: personal_hub_files
   personal_hub_db:
     name: personal_hub_db
-  traefik_certs:
-    name: personal_hub_traefik_certs
