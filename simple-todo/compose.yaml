@@ -3,11 +3,20 @@ services:
     build: .
     image: simple-todo:latest
     pull_policy: build
-    ports:
-      - "${APP_PORT:-8080}:8080"
     volumes:
       - todo-data:/data
     restart: unless-stopped
-#testing
+
+  caddy:
+    image: caddy:2
+    command: caddy reverse-proxy --from ${DOMAIN} --to web:8080
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+    restart: unless-stopped
+
 volumes:
   todo-data:
+  caddy-data:
