@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 218 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 218 45% 12%;
+    --primary: 218 60% 16%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 95%;
+    --secondary-foreground: 218 45% 14%;
+    --muted: 214 30% 95%;
+    --muted-foreground: 215 16% 44%;
+    --accent: 217 91% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 24% 90%;
+    --input: 214 24% 88%;
+    --ring: 217 91% 58%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 219 44% 7%;
+    --foreground: 210 30% 96%;
+    --card: 219 36% 10%;
+    --card-foreground: 210 30% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 219 28% 15%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 219 28% 15%;
+    --muted-foreground: 215 20% 66%;
+    --accent: 213 94% 68%;
+    --accent-foreground: 219 44% 9%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 219 24% 19%;
+    --input: 219 24% 20%;
+    --ring: 213 94% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .hub-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .display {
+    font-family: var(--font-display, "Instrument Serif"), "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-accent;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-border/80 bg-card;
+  }
+
+  .field-input {
+    @apply h-9 w-full rounded-lg border border-input bg-transparent px-3 text-sm outline-none focus:ring-1 focus:ring-ring;
+  }
+
+  .field-area {
+    @apply w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-ring;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-4 py-2 text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground;
+  }
+
+  .prose-hub {
+    @apply text-[15px] leading-[1.75] text-foreground/85;
+  }
+
+  .prose-hub h2 {
+    @apply mb-3 mt-8 text-2xl font-bold;
+  }
+
+  .prose-hub h3 {
+    @apply mb-2 mt-6 text-lg font-semibold;
+  }
+
+  .prose-hub p {
+    @apply mb-4;
+  }
+
+  .prose-hub ul {
+    @apply mb-4 list-disc pl-6;
+  }
+
+  .prose-hub a {
+    @apply text-accent underline underline-offset-4;
+  }
+
+  .prose-hub img {
+    @apply my-6 w-full rounded-xl;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+}

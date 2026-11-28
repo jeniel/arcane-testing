@@ -1,0 +1,29 @@
+MY PERSONAL DIGITAL HUB — ARCANE DEPLOYMENT
+
+This Compose stack follows the user's requested Arcane pattern:
+- web: build locally from Dockerfile, image personal-hub:latest, pull_policy: build
+- Traefik v3: routes DOMAIN to the app and obtains Let's Encrypt TLS certificates
+- PostgreSQL: private Compose-network service, no published database port
+- named volumes: persistent uploads, database, and Traefik certificates
+
+IMPORTANT: This stack binds host ports 80 and 443 for Traefik. Do not run it
+alongside Nginx Proxy Manager (or another reverse proxy) that already owns
+those same host ports. Choose one reverse proxy. If keeping Nginx Proxy Manager,
+remove the Traefik service and labels, publish the app port, and configure NPM.
+
+1. Extract this folder as a complete Arcane Compose project.
+2. Copy .env.example to .env.
+3. Set DOMAIN, LETSENCRYPT_EMAIL, POSTGRES_PASSWORD, DATABASE_URL,
+   SESSION_SECRET, ADMIN_EMAIL, and ADMIN_PASSWORD.
+4. Ensure DNS A/AAAA for DOMAIN points to this server and inbound TCP 80/443
+   are allowed through firewall/router.
+5. In Arcane, create/open the personal-hub Compose project using this folder
+   and deploy docker-compose.yml.
+6. Check logs for personal-hub, personal-hub-db, and personal-hub-traefik.
+7. Test https://DOMAIN/health and then sign in to the site.
+
+DATABASE_URL must use the service hostname personal-hub-db. Its password must
+match POSTGRES_PASSWORD. URL-encode special characters in the password inside
+DATABASE_URL; an alphanumeric password avoids URL encoding problems.
+
+No Docker build or live runtime test has been performed in this environment.

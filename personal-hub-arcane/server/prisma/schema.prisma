@@ -1,0 +1,285 @@
+// Standalone schema. Same collections and field names as the Base44 app,
+// so the frontend and the exported JSON keep working unchanged.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  full_name    String?
+  role         String   @default("user")
+  password_hash String?
+  email_verified Boolean @default(false)
+  verify_token String?
+  reset_token  String?
+  reset_expires DateTime?
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("users")
+}
+
+model Profile {
+  id                    String   @id @default(uuid())
+  full_name             String?
+  professional_title    String?
+  short_bio             String?
+  about_me              String?
+  professional_summary  String?
+  personal_introduction String?
+  resume_headline       String?
+  birthdate             String?
+  address               String?
+  contact_number        String?
+  email                 String?
+  website               String?
+  profile_photo         String?
+  cover_photo           String?
+  social_links          Json?
+  show_birthdate        Boolean  @default(false)
+  show_address          Boolean  @default(false)
+  show_contact_number   Boolean  @default(false)
+  show_email            Boolean  @default(true)
+  created_date          DateTime @default(now())
+  updated_date          DateTime @updatedAt
+  created_by_id         String?
+
+  @@map("profiles")
+}
+
+model WorkExperience {
+  id           String   @id @default(uuid())
+  role         String?
+  company      String?
+  location     String?
+  start_date   String?
+  end_date     String?
+  current      Boolean  @default(false)
+  description  String?
+  sort_order   Float    @default(0)
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("work_experiences")
+}
+
+model Education {
+  id           String   @id @default(uuid())
+  degree       String?
+  school       String?
+  location     String?
+  start_date   String?
+  end_date     String?
+  description  String?
+  sort_order   Float    @default(0)
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("education")
+}
+
+model ResumeEntry {
+  id           String   @id @default(uuid())
+  type         String?
+  title        String?
+  organization String?
+  date         String?
+  end_date     String?
+  description  String?
+  contact      String?
+  url          String?
+  sort_order   Float    @default(0)
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("resume_entries")
+}
+
+model Skill {
+  id               String   @id @default(uuid())
+  name             String?
+  category         String?
+  level            Float?
+  proficiency      String?
+  description      String?
+  years            Float?
+  related_projects String[] @default([])
+  sort_order       Float    @default(0)
+  created_date     DateTime @default(now())
+  updated_date     DateTime @updatedAt
+  created_by_id    String?
+
+  @@map("skills")
+}
+
+model Hobby {
+  id           String   @id @default(uuid())
+  name         String?
+  description  String?
+  category     String?
+  image        String?
+  icon         String?
+  notes        String?
+  date_added   String?
+  sort_order   Float    @default(0)
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("hobbies")
+}
+
+model Project {
+  id           String   @id @default(uuid())
+  name         String?
+  description  String?
+  image        String?
+  screenshots  String[] @default([])
+  technologies String[] @default([])
+  category     String?
+  start_date   String?
+  end_date     String?
+  github_url   String?
+  demo_url     String?
+  status       String?
+  featured     Boolean  @default(false)
+  published    Boolean  @default(true)
+  sort_order   Float    @default(0)
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("projects")
+}
+
+model Article {
+  id              String   @id @default(uuid())
+  title           String?
+  slug            String?  @unique
+  excerpt         String?
+  content         String?
+  featured_image  String?
+  category        String?
+  tags            String[] @default([])
+  author          String?
+  published_date  String?
+  status          String?
+  seo_title       String?
+  seo_description String?
+  featured        Boolean  @default(false)
+  created_date    DateTime @default(now())
+  updated_date    DateTime @updatedAt
+  created_by_id   String?
+
+  @@map("articles")
+}
+
+model Achievement {
+  id           String   @id @default(uuid())
+  title        String?
+  description  String?
+  category     String?
+  date         String?
+  issuer       String?
+  file_url     String?
+  file_name    String?
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("achievements")
+}
+
+model Document {
+  id           String   @id @default(uuid())
+  name         String?
+  description  String?
+  folder       String?
+  category     String?
+  file_uri     String?
+  file_name    String?
+  file_type    String?
+  file_size    Float?
+  tags         String[] @default([])
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("documents")
+}
+
+model Media {
+  id           String   @id @default(uuid())
+  name         String?
+  url          String?
+  kind         String?
+  folder       String?
+  file_name    String?
+  file_size    Float?
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("media")
+}
+
+model ResumeVersion {
+  id               String   @id @default(uuid())
+  name             String?
+  template         String?
+  section_order    String[] @default([])
+  enabled_sections String[] @default([])
+  notes            String?
+  is_default       Boolean  @default(false)
+  created_date     DateTime @default(now())
+  updated_date     DateTime @updatedAt
+  created_by_id    String?
+
+  @@map("resume_versions")
+}
+
+model SiteSettings {
+  id                String   @id @default(uuid())
+  site_name         String?
+  tagline           String?
+  meta_description  String?
+  footer_note       String?
+  trending_topics   String[] @default([])
+  show_resume       Boolean  @default(true)
+  show_skills       Boolean  @default(true)
+  show_projects     Boolean  @default(true)
+  show_hobbies      Boolean  @default(true)
+  show_blog         Boolean  @default(true)
+  show_achievements Boolean  @default(true)
+  show_contact      Boolean  @default(true)
+  created_date      DateTime @default(now())
+  updated_date      DateTime @updatedAt
+  created_by_id     String?
+
+  @@map("site_settings")
+}
+
+model ContactMessage {
+  id           String   @id @default(uuid())
+  name         String?
+  email        String?
+  subject      String?
+  message      String?
+  read         Boolean  @default(false)
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+  created_by_id String?
+
+  @@map("contact_messages")
+}
