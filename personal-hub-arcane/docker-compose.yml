@@ -17,7 +17,7 @@ services:
       NODE_ENV: ${NODE_ENV:-production}
       PORT: "3000"
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
-      APP_URL: https://${DOMAIN:?Set DOMAIN in .env}
+      APP_URL: https://${DOMAIN1:?Set DOMAIN in .env}
       SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
