@@ -35,7 +35,7 @@ spec:
                 name: {{ .Values.appName }}-configmap
             # DATABASE_URL, RESEND_API_KEY: created with kubectl (README.md), never committed.
             - secretRef:
-                name: {{ .Values.appName }}-secrets
+                name: {{ .Values.appName }}-pull-secrets
           # The container applies migrations before it starts serving; give that time.
           startupProbe:
             httpGet: { path: /api/health, port: http }
