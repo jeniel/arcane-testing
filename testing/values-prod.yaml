@@ -6,7 +6,7 @@ image:
   # The tag the ams-creation-app workflow pushed: <short commit sha>-prod, e.g. 526fe11-prod.
   tag: bb2ba92-prod
 host:
-  name: amscreasion.129.221.130.165.nip.io
+  name: ams.batakon.tech
 
 # Non-secret settings (templates/configmap.yaml). Secrets — DATABASE_URL, RESEND_API_KEY — go in the
 # amscreasion-secrets Secret created on the cluster (see README.md), never in this repo.
