@@ -1,0 +1,25 @@
+appName: amscreasion
+replicaCount: 1
+namespace: amscreasion
+image:
+  name: whinacay/ams-creation
+  # The tag the ams-creation-app workflow pushed: <short commit sha>-prod, e.g. 526fe11-prod.
+  tag: bb2ba92-prod
+host:
+  name: amscreasion.129.221.130.165.nip.io
+
+# Non-secret settings (templates/configmap.yaml). Secrets — DATABASE_URL, RESEND_API_KEY — go in the
+# amscreasion-secrets Secret created on the cluster (see README.md), never in this repo.
+config:
+  DATABASE_SSL: "disable"           # "require" for a managed Postgres over the internet
+  DATABASE_POOL_MAX: "20"
+  RUN_WORKER: "1"                    # one replica: run password-reset emails and housekeeping in the web pod
+  TRUST_PROXY_HOPS: "1"              # nginx ingress in front: the client IP is the last X-Forwarded-For hop
+  EMAIL_FROM: "AMS Crea'sion <onboarding@resend.dev>"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 384Mi
+  limits:
+    memory: 1Gi

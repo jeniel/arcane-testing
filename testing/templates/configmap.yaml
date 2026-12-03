@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.namespace }}-configmap
+  namespace: {{ .Values.namespace }}
+data:
+  DATABASE_URL: "postgres://sysad:e@3!mYb70]EOSqe:3%(b@10.0.0.18:5432/amscreasion?sslmode=disable"
+  FILE_STORAGE_DIR: "/mnt/data/amscreasion/uploads"
+  SMS_PROVIDER: "ITEXMO"
+  GMAIL_USER: pangetnacu@gmail.com
+  GMAIL_APP_PASSWORD: qski wmdx qamk gebr
+  APP_URL: https://amscreasion.129.221.130.165.nip.io

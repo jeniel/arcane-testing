@@ -1,0 +1,10 @@
+apiVersion: v2
+name: amscreasion
+description: AMS Crea'sion print shop management system (Next.js + Postgres)
+type: application
+
+# Chart version: bump when the chart's templates change.
+version: 0.1.0
+
+# The app's image tag lives in values-prod.yaml (image.tag), set from the CI build.
+appVersion: "1.0.0"
