@@ -1,18 +1,36 @@
-name: TODO-TESTING
+name: simple-todo
 
 on:
   push:
-    branches: ['main']
+    branches:
+      - main
+    paths:
+      - "simple-todo/**"
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        node-version: [20.x]
+
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: get-npm-version
+        id: package-version
+        uses: martinbeentjes/npm-get-version-action@master
+        with:
+          path: ./simple-todo
 
       - name: Login to Docker Hub
-        uses: docker/login-action@v2
+        uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKER_HUB_USERNAME }}
           password: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
@@ -20,16 +38,20 @@ jobs:
       - name: Set Version Outputs
         id: vars
         run: echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
-      
+
       - name: Check Version Outputs
         run: echo ${{ steps.vars.outputs.sha_short }}
 
-      - name: docker build python
+      - name: Docker Build
         run: |
-          docker build -f Dockerfile . -t jeniel/todo:${{ steps.vars.outputs.sha_short }}-prod
-      
-      - name: docker push
+          docker build \
+            -f web/Dockerfile \
+            -t jeniel/simple-todo:${{ steps.vars.outputs.sha_short }}-prod \
+            ./web
+
+      - name: Docker Push
         run: |
-          docker push jeniel/todo:${{ steps.vars.outputs.sha_short }}-prod
+          docker push simple-todo:${{ steps.vars.outputs.sha_short }}-prod
+
     outputs:
-      version: ${{ steps.vars.outputs.sha_short}}-prod
+      version: ${{ steps.vars.outputs.sha_short }}-prod
