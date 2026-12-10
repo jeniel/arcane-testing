@@ -18,8 +18,10 @@ spec:
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
+      {{- if .Values.imagePullSecrets }}
       imagePullSecrets:
-        - name: {{ .Values.appName }}-pull-secret
+        - name: {{ .Values.imagePullSecrets }}
+      {{- end }}
 
       securityContext:
         runAsNonRoot: true
@@ -35,29 +37,23 @@ spec:
               name: http
               protocol: TCP
 
-          envFrom:
-          #  - configMapRef:
-           #     name: {{ .Values.appName }}-configmap
-            - secretRef:
-                name: {{ .Values.appName }}-pull-secrets
-
           startupProbe:
             httpGet:
-              path: /api/health
+              path: /
               port: http
             periodSeconds: 5
             failureThreshold: 60
 
           readinessProbe:
             httpGet:
-              path: /api/health
+              path: /
               port: http
             periodSeconds: 10
             timeoutSeconds: 5
 
           livenessProbe:
             httpGet:
-              path: /api/health
+              path: /
               port: http
             periodSeconds: 30
             timeoutSeconds: 5
