@@ -1,5 +1,5 @@
 
-appName: amscreasion
+appName: todo
 replicaCount: 1
 namespace: todo
 
