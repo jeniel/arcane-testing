@@ -1,0 +1,19 @@
+appName: amscreasion
+replicaCount: 1
+namespace: todo
+image:
+  name: 
+  # The tag the ams-creation-app workflow pushed: <short commit sha>-prod, e.g. 526fe11-prod.
+  tag: 
+host:
+  name: 
+
+# Non-secret settings (templates/configmap.yaml). Secrets — DATABASE_URL, RESEND_API_KEY — go in the
+# amscreasion-secrets Secret created on the cluster (see README.md), never in this repo.
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 384Mi
+  limits:
+    memory: 1Gi

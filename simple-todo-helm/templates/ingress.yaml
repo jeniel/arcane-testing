@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Values.appName }}-ingress
+  namespace: {{ .Values.namespace }}
+  annotations:
+    cert-manager.io/cluster-issuer: 'letsencrypt-prod'
+    # The biometric attendance log upload is up to 8 MB.
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    # Payroll PDFs and the attendance import can take a while.
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+    # The live-updates stream (/api/events) is long-lived server-sent events.
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+spec:
+  tls:
+    - hosts:
+        - {{ .Values.host.name }}
+      secretName: {{ .Values.appName }}-tls-secret
+  ingressClassName: nginx
+  rules:
+    - host: {{ .Values.host.name }}
+      http:
+        paths:
+          - pathType: Prefix
+            path: '/'
+            backend:
+              service:
+                name: {{ .Values.appName }}
+                port:
+                  number: 3000
