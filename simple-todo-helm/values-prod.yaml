@@ -1,16 +1,14 @@
+
 appName: amscreasion
 replicaCount: 1
 namespace: todo
+
 image:
   name: jeniel/simple-todo
-  # The tag the ams-creation-app workflow pushed: <short commit sha>-prod, e.g. 526fe11-prod.
-  tag: ec31e14
+  tag: ec31e14-prod
 
 host:
   name: todo2.batokan.tech
-
-# Non-secret settings (templates/configmap.yaml). Secrets — DATABASE_URL, RESEND_API_KEY — go in the
-# amscreasion-secrets Secret created on the cluster (see README.md), never in this repo.
 
 resources:
   requests:
